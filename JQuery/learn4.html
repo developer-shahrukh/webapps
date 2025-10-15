@@ -1,0 +1,31 @@
+<!DOCTYPE>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<title>JQuery Examples</title>
+<script src='jquery/jquery-3.7.1.min.js'></script>
+<script>
+function doSomething()
+{
+//alert($("p").length);
+//alert($(".slogan").length);
+//alert($("p").html());
+//alert($(".slogan").html());
+//alert($("#motto").html());
+//alert($("p").html());
+$("p").each((index,content)=>{
+alert(index+","+content.innerHTML);
+});
+}
+</script>
+</head>
+<body>
+<h1>Example 4</h1>
+<p>Thinking Macines</p>
+<p>Indore is a clean city</p>
+<div class='slogan'>We Teach More Than We Promise To Teach</div>
+<div id='motto'>Think Big</div>
+<button type='button' onclick='doSomething()'>Click Me</button>
+<br><a href='./index.html'>Home</a>
+</body>
+</html>

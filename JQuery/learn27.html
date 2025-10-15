@@ -1,0 +1,37 @@
+<!DOCTYPE>
+<html lang='en'>
+<head>
+<title>JQuery Examples</title>
+<meta charset='utf-8'>
+<script src='jquery/jquery-3.7.1.min.js'></script>
+<script>
+$(()=>{
+
+$(document).keypress((ev)=>{
+if(ev.target.id=="t1")
+{
+if(!((ev.which>=65 && ev.which<=90) || (ev.which>=97 && ev.which<=122) || (ev.which==32)))
+{
+ev.preventDefault();
+}
+return;
+}
+if(ev.target.id=="t2")
+{
+if(!(ev.which>=48 && ev.which<57))
+{
+ev.preventDefault();
+}
+return;
+}
+});
+});
+</script>
+</head>
+<body>
+<h1>Example 27</h1>
+Entre your name <input type='text' id='t1'><br><br>
+ENter your age <input type='text' id='t2'><br><br>
+<br><a href='./'>Home</a>
+</body>
+</html>

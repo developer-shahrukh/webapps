@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<title>Department</title>
+<script>
+function submitData(data){
+$$$.Ajax({
+"url":"/tmService",
+"methodType":"POST",
+success: function(){
+alert('fine');
+},
+"failure": function(){
+alert('Some problem');
+}
+});
+}
+</script>
+</head>
+<body>
+<form>
+<div id='whatever'>
+Name
+<input type='text' name='title'><br>
+<button type='submit' onclick='submitData(title)'>Add</button>
+</form><br>
+</div>
+<a href='/TMWebRock/index.html'>Home</a>
+</body>
+</html>

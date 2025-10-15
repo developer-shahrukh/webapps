@@ -1,0 +1,10 @@
+delete from shop;
+insert into shop values(101,'Aman','MedicalStore');
+insert into shop values(102,'Malik','KiranaStore');
+insert into shop values(103,'MAnsuri','GeneralStore');
+insert into shop values(104,'Guddu','HardwareShop');
+insert into shop values(105,'Mahi','TentHouse');
+insert into shop values(106,'Jitendra','ClothStore');
+insert into shop values(107,'Dipali','JawellaryStore');
+insert into shop values(108,'Malwa','Studio');
+insert into shop values(109,'Golu','Parlour');

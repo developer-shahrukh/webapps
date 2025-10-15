@@ -1,0 +1,28 @@
+<!DOCTYPE>
+<html lang='en'>
+<head>
+<title>JQuery Examples</title>
+<meta charset='utf-8'>
+<script src='jquery/jquery-3.7.1.min.js'></script>
+<script>
+$(()=>{
+$(document).keypress((ev)=>{
+var st=ev.target.selectionStart;
+var ed=ev.target.selectionEnd;
+alert(st+","+ed);
+});
+});
+
+const doSomething=()=>{
+var a="abcdefghijk"
+alert(a.slice(2,4));
+}
+</script>
+</head>
+<body>
+<h1>Example 28</h1>
+Enter your city <input type='text' id='ct'><br><br>
+<button type='button' onclick='doSomething()'>Slice Function</button>
+<br><a href='./'>Home</a>
+</body>
+</html>

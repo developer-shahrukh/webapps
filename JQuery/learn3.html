@@ -1,0 +1,33 @@
+<!DOCTYPE>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<title>JQuery Examples</title>
+<script src='jquery/jquery-3.7.1.min.js'></script>
+<style>
+.cool
+{
+color:red;
+}
+</style>
+<script>
+function classAdder()
+{
+$(".tmclass").addClass("cool");
+}
+function classRemover()
+{
+$(".tmclass").removeClass("cool");
+}
+$(classAdder);
+</script>
+</head>
+<body>
+<div class='tmclass'>Thinking Macines</div>
+<div class='tmclass'>We Teach More Than We Promise To Teach</div>
+<div class='tmclass'>Think Big</div>
+<button type='button' onclick='classAdder()'>Apply style</button>
+<button type='button' onclick='classRemover()'>Remove style</button>
+<br><a href='./index.html'>Home</a>
+</body>
+</html>

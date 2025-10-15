@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<head lang='en'>
+<meta charset='utf-8'>
+<title>Factorial</title>
+<script>
+var tmmvc={
+"model":'ds.num'
+};
+
+var ds={
+"num":0,
+"isIndian":false,
+"gender":"",
+"cities":["Ujjain","Indore","Pune","Banglore","Nashik","Delhi"]
+};
+</script>
+<script>
+function populateData()
+{
+tmmvc.model=ds;
+}
+function findFactorial()
+{
+var num=ds.num;
+alert(num);
+/*
+var y=1;
+var x=1;
+while(x<=number)
+{
+y=y*x;
+x++;
+}
+*/
+ds.num=0;
+alert(ds.num);
+}
+window.addEventListener('load',populateData)
+</script>
+</head>
+<body>
+<table>
+<tr>
+<td>Gender</td>
+<td><input type='radio' id='Male' name='gender' value='ds.gender'></td>
+<td><input type='radio' id='Female' name='gender' value='ds.gender'></td>
+</tr>
+<tr>
+<td>IsIndian</td>
+<td><input type='checkbox' id='isIndian' value='ds.isIndian'></td>
+</tr>
+<tr>
+<td>Cities</td>
+<td><select name='cities' id='cities'> 
+<option value='-1'>Select Cities</option>
+<option value='ds.cities'></option>
+</select>
+</td>
+</tr>
+</table>
+</body>
+</html>

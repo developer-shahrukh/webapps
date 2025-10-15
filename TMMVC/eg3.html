@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<head lang='en'>
+<meta charset='utf-8'>
+<title>Factorial</title>
+<script>
+var tmmvc={
+"model":'ds.num'
+};
+
+var ds={
+"num":0
+};
+</script>
+<script>
+function abcd(x,y)
+{
+alert(x+y);
+}
+function pqr()
+{
+var fn="abcd";
+var e=10;
+var f=20;
+fn(e,f);
+var k=new someClass();
+fn="ijk";
+var p=10;
+var q=20;
+var r=5;
+k.fn(p,q,r);
+}
+class someClass
+{
+function ijk(e,f,g)
+{
+alert(e+f+g);
+}
+}
+function populateData()
+{
+tmmvc.model=ds;
+}
+function findFactorial()
+{
+var num=ds.num;
+alert(num);
+/*
+var y=1;
+var x=1;
+while(x<=number)
+{
+y=y*x;
+x++;
+}
+*/
+ds.num=0;
+alert(ds.num);
+}
+window.addEventListener('load',populateData)
+</script>
+</head>
+<body>
+<div>
+Enter Number
+<input type='number' name='factorial' id='tmmvc' tmmvc-attribute='num'>
+<button type='button' onclick='findFactorial()'>Factorial</button>
+<button type='button' onclick='pqr()'>Click me</button>
+</div>
+</body>
+</html>

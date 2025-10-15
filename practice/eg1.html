@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<title>Ajax Example</title>
+<script>
+function populateDesignations()
+{
+var xmlHttpRequest=new XMLHttpRequest();
+xmlHttpRequest.onreadystatechange=function(){
+if(this.readyState==4)
+{
+if(this.status==200)
+{
+var responseData=this.responseText;
+var designationComboBox=document.getElementById("designationCode");
+var obj;
+var splits=responseData.split(",");
+for(var i=0;i<splits.length;i+=2)
+{
+obj=document.createElement("option");
+obj.value=splits[i];
+obj.text=splits[i+1];
+designationComboBox.appendChild(obj);
+}
+}
+else
+{
+alert('some problem');
+}
+}
+};
+xmlHttpRequest.open('GET','servletOne',true);
+xmlHttpRequest.send();
+}
+window.addEventListener('load',populateDesignations);
+</script>
+</head>
+<body>
+<h1>Get type request</h1>
+<select id='designationCode'>
+</select>
+</body>
+</html>

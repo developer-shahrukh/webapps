@@ -1,0 +1,32 @@
+<!DOCTYPE>
+<html lang='en'>
+<head>
+<title>JQuery Examples</title>
+<meta charset='utf-8'>
+<script src='jquery/jquery-3.7.1.min.js'></script>
+<style>
+.changeColor
+{
+color:pink;
+}
+.changeFont
+{
+font-size:14pt;
+color:gray;
+background:yellow;
+}
+</style>
+<script>
+$(()=>{
+$(".tmclass").addClass("changeColor");
+$(".sc").addClass("changeFont");
+});
+</script>
+</head>
+<body>
+<div class='tmclass'>Thinking Machines</div>
+<div class='tmclass'>We Teach More Than We Promise To Teach</div>
+<div class='sc'>Think Big</div>
+<br><a href='./'>Home</a>
+</body>
+</html>

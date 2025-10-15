@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<title>Department</title>
+<script src='jquery/jquery.js'></script>
+<script>
+alert('good');
+$(document).ready(function(){
+alert('No bad');
+$.ajax({
+url: "TMService",
+methodType: "GET",
+dataType: "json",
+success: function(data){
+$.each(data.result,function(index,department){
+var row='<tr>';
+row+='<td>'+department.code+'</td>';
+row+='<td>'+department.title+'</td>';
+row+='</tr>';
+$("#departmentTable tbody").append(row);
+});
+},
+error: function(){
+alert('No problem');
+}
+});
+});
+$(document);
+</script>
+</head>
+<body>
+<table id='departmentTable' border="1">
+<thead>
+<tr>
+<th>Code</th>
+<th>Title</th>
+</tr>
+</thead>
+<tbody>
+
+</tbody>
+</table>
+<a href='/TMWebRock/index.html'>Home</a>
+</body>
+</html>

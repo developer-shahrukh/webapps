@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<title>AJAX Examples</title>
+<style>
+.modalMask
+{
+width: 100%;
+height: 100%;
+top: 0;
+left: 0;
+border: 1px solid red;
+background: gray;
+position: fixed;
+opacity: 70%;
+}
+.modal
+{
+width: 400px;
+min-width: 400px;
+height: 300px;
+min-height:300px;
+background-color: blue;
+position: fixed;
+top: 0;
+left: 0;
+bottom: 0;
+right: 0;
+margin: auto;
+border: 2px solid white;
+overflow: auto;
+}
+.closeButton
+{
+float: right;
+padding: 2px 7px;
+cursor:pointer;
+}
+</style>
+<script>
+
+var ds={
+"modals":[]
+};
+var $$$={
+"modals":{}
+};
+$$$.modals.show=function(mid)
+{
+var modal=null;
+for(var i=0;i<ds.modals.length;i++)
+{
+if(ds.modals[i].getContentId()==mid){
+modal=ds.modals[i];
+break;
+}
+}
+if(modal==null) return;
+modal.show();
+};
+
+// following is a class
+function Modal(cref)
+{
+var objectAddress=this;
+this.onOpen=null;
+this.onClose=null;
+var contentReference=cref;
+this.getContentId=function(){
+return contentReference.id;
+}
+var contentParentReference=contentReference.parentElement;
+var contentIndex=0;
+while(contentIndex<contentParentReference.children.length)
+{
+if(contentReference==contentParentReference.children[contentIndex])
+{
+break;
+}
+contentIndex++;
+}
+var modalMaskDivision=document.createElement("div");
+modalMaskDivision.classList.add("modalMask");
+var modalDivision=document.createElement("div");
+modalDivision.classList.add("modal");
+
+if(contentReference.hasAttribute("size"))
+{
+var sz=contentReference.getAttribute("size");
+//alert(sz);
+}
+if(contentReference.hasAttribute("header"))
+{
+var hd=contentReference.hasAttribute("header");
+//alert(hd);
+}
+if(contentReference.hasAttribute("footer"))
+{
+var ft=contentReference.hasAttribute("footer");
+//alert(ft);
+}
+if(contentReference.hasAttribute("maskColor"))
+{
+var mkc=contentReference.hasAttribute("maskColor");
+//alert(mkc);
+}
+if(contentReference.hasAttribute("modalBackgroundColor"))
+{
+var mbc=contentReference.hasAttribute("modalBackgroundColor");
+//alert(mbc);
+}
+if(contentReference.hasAttribute("closeButton"))
+{
+var cb=contentReference.hasAttribute("closeButton");
+//alert(cb);
+}
+if(contentReference.hasAttribute("onOpen"))
+{
+var oo=contentReference.hasAttribute("onOpen");
+//alert(oo);
+eval(oo);
+k="c=10+20";
+//alert(k);
+eval(k);
+//alert(c);
+}
+if(contentReference.hasAttribute("onClose"))
+{
+var oc=contentReference.hasAttribute("onClose");
+//alert(oc);
+//alert(typeof oc);
+}
+
+
+var closeButtonSpan=document.createElement("span");
+closeButtonSpan.classList.add("closeButton");
+var closeButtonMarker=document.createTextNode("x");
+closeButtonSpan.appendChild(closeButtonMarker);
+modalDivision.appendChild(closeButtonSpan);
+contentReference.remove();
+modalDivision.appendChild(contentReference);
+this.show=function(){
+document.body.appendChild(modalMaskDivision);
+document.body.appendChild(modalDivision);
+if(this.onOpen) this.onOpen();
+};
+closeButtonSpan.onclick=function(){
+modalDivision.remove();
+modalMaskDivision.remove();
+if(objectAddress.onClose) objectAddress.onClose();
+}
+}
+function abOpened()
+{
+alert('Modal with ab opened');
+}
+function abClosed()
+{
+alert("Model with ab closed");
+}
+function createModal1()
+{
+$$$.modals.show("ab");
+}
+
+function createModal2()
+{
+$$$("pq").onOpen=function(){
+alert('Modal with pq opened');
+};
+$$$("pq").onClose=function(){
+alert("Model with pq closed");
+};
+$$$.modals.show("pq");
+}		
+
+function loader()
+{
+var all=document.getElementsByTagName("*");
+var i;
+for(i=0;i<all.length;i++)
+{
+if(all[i].hasAttribute("forModal"))
+{
+if(all[i].getAttribute("forModal").toUpperCase()=="TRUE")
+{
+ds.modals[ds.modals.length]=new Modal(all[i]);
+i--;
+}
+}
+}
+}
+window.addEventListener('load',loader);
+
+</script>
+</head>
+<body>
+<button onclick='createModal1()'>Show First Modal</button>
+<button onclick='createModal2()'>Show Second Modal</button>
+
+<div id='ab' forModal='TrUE' size="600x300" 
+header="Some heading" 
+footer="Some footer"
+maskColor="#3355ff" 
+modalBackgroundColor="#549933"
+closeButton="false"
+onOpen="abOpened()"
+onClose="abClosed()"
+>
+god is great
+</div>
+
+<div id='pq' forModal='true'>
+Ujjain is the city of gods
+</div>
+</body>
+</html>

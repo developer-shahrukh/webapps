@@ -1,0 +1,59 @@
+<!DOCTYPE>
+<html lang='en'>
+<head>
+<title>JQuery Examples</title>
+<meta charset='utf-8'>
+<script src='jquery/jquery-3.7.1.min.js'></script>
+<style>
+.xyz
+{
+height:40px;
+overflow:hidden;
+}
+</style>
+<script>
+$(()=>{
+
+var ih=$(".xyz").css("height");
+$("#abcd").click((ev)=>{
+ev.preventDefault();
+if($(".xyz").css("height")==ih)
+{
+$(".xyz").css("height","auto");
+$(ev.target).html("show less");
+}
+else
+{
+$(".xyz").css("height",ih);
+$(ev.target).html("show more");
+}
+});
+});
+</script>
+</head>
+<body>
+<h1>Example 32</h1>
+<div class='xyz'>
+Ujjain is the cool city<br>
+I live in Ujjain<br>
+Indore is 54km away from ujjain<br>
+Ujjain is the cool place<br>
+Ujjain is the cool city<br>
+I live in Ujjain<br>
+Indore is 54km away from ujjain<br>
+Ujjain is the cool place<br>
+Ujjain is the cool city<br>
+I live in Ujjain<br>
+Indore is 54km away from ujjain<br>
+Ujjain is the cool place<br>
+Ujjain is the cool city<br>
+I live in Ujjain<br>
+Indore is 54km away from ujjain<br>
+Ujjain is the cool place<br>
+Bhopal is the capital of Madhya Pradesh<br>
+</div>
+<a id='abcd' href=''>Show More</a>
+<br><br><br>
+<br><a href='./'>Home</a>
+</body>
+</html>
